@@ -41,12 +41,18 @@ const INICIO = {
   descripcion: 'Guías cortas, en lenguaje llano y con la fuente oficial al lado, para quien prepara el examen teórico de conducir en España.',
 };
 
+// What a page may load: its own stylesheet and pictures. No script at all, from anywhere.
+// GitHub Pages sends no headers of our choosing, so the page carries its policy itself.
+const POLITICA = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'";
+
 function pagina({ ruta, titulo, descripcion, cuerpo, jsonLd, tipo = 'website' }) {
   const url = `${ORIGEN}${ruta}`;
   return `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${POLITICA}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descripcion)}">

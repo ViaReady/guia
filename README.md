@@ -26,6 +26,8 @@ The build stops if two terms share an id, if a pair in "Para no confundir" names
 
 They run no script, set no cookie, load no font or file from another site and measure nothing.
 
+Each page says so to the browser as well, in the `Content-Security-Policy` tag that `tools/build.mjs` writes: its own stylesheet and pictures load, and nothing else does. A page that one day needs more has to add it there first.
+
 ## Sources
 
 - Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (Real Decreto Legislativo 6/2015), anexo I, consolidated text: <https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722>
